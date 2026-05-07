@@ -1,213 +1,90 @@
-﻿<Window x:Class="MovieLibrary.MainWindow"
+﻿<Window x:Class="new_test_1.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:new_test_1"
         mc:Ignorable="d"
-        Title="Movie Library Management System"
-        Height="750" Width="1100"
-        WindowStartupLocation="CenterScreen"
-        Background="#1e1e2e">
-    <Window.Resources>
-        <Style TargetType="TextBox">
-            <Setter Property="Background" Value="#2a2a3e"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="CaretBrush" Value="White"/>
-            <Setter Property="BorderBrush" Value="#6c63ff"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="8,5"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="4">
-                            <Grid>
-                                <ScrollViewer x:Name="PART_ContentHost"
-                                              Margin="{TemplateBinding Padding}"
-                                              VerticalAlignment="Center"/>
-                                <TextBlock x:Name="Placeholder"
-                                           Text="{TemplateBinding Tag}"
-                                           Foreground="#666688"
-                                           FontStyle="Italic"
-                                           FontSize="{TemplateBinding FontSize}"
-                                           Margin="{TemplateBinding Padding}"
-                                           VerticalAlignment="Center"
-                                           IsHitTestVisible="False"
-                                           Visibility="Collapsed"/>
-                            </Grid>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="Text" Value="">
-                                <Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style TargetType="Button">
-            <Setter Property="Background" Value="#6c63ff"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="12,6"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-                                CornerRadius="6" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#5a52d5"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style TargetType="Label">
-            <Setter Property="Foreground" Value="#aaaacc"/>
-            <Setter Property="FontSize" Value="12"/>
-        </Style>
-    </Window.Resources>
-    <Grid Margin="16">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Text="Movie Library Management System"
-                   Foreground="White" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
-        <Border Grid.Row="1" Background="#2a2a3e" CornerRadius="8" Padding="16,12" Margin="0,0,0,12">
-            <StackPanel>
-                <TextBlock Text="Add New Movie" Foreground="#6c63ff" FontWeight="Bold" FontSize="14" Margin="0,0,0,10"/>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="80"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
-                        <Label Content="Movie ID"/>
-                        <TextBox x:Name="TxtMovieID" Tag="e.g. M001"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="1" Margin="0,0,8,0">
-                        <Label Content="Title"/>
-                        <TextBox x:Name="TxtTitle" Tag="e.g. Inception"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="2" Margin="0,0,8,0">
-                        <Label Content="Director"/>
-                        <TextBox x:Name="TxtDirector" Tag="e.g. Nolan"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="3" Margin="0,0,8,0">
-                        <Label Content="Genre"/>
-                        <TextBox x:Name="TxtGenre" Tag="e.g. Sci-Fi"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="4" Margin="0,0,8,0">
-                        <Label Content="Year"/>
-                        <TextBox x:Name="TxtYear" Tag="2010"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="5" VerticalAlignment="Bottom">
-                        <Button Content="+ Add Movie" x:Name="BtnAddMovie"
-                                Click="BtnAddMovie_Click" Background="#28a745" Width="110"/>
-                    </StackPanel>
-                </Grid>
-            </StackPanel>
-        </Border>
-        <Border Grid.Row="2" Background="#2a2a3e" CornerRadius="8" Padding="16,12" Margin="0,0,0,12">
-            <WrapPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
-                    <TextBox x:Name="TxtSearchTitle" Width="180" Tag="Search by title..." VerticalAlignment="Center"/>
-                    <Button Content="Linear Search" x:Name="BtnLinearSearch" Click="BtnLinearSearch_Click" Margin="8,0,0,0"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
-                    <TextBox x:Name="TxtSearchID" Width="130" Tag="Search by ID..." VerticalAlignment="Center"/>
-                    <Button Content="Binary Search" x:Name="BtnBinarySearch" Click="BtnBinarySearch_Click" Margin="8,0,0,0"/>
-                </StackPanel>
-                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="8,0"/>
-                <Button Content="Bubble Sort (Title)" x:Name="BtnBubbleSort" Click="BtnBubbleSort_Click" Background="#e67e22" Margin="0,0,8,0"/>
-                <Button Content="Merge Sort (Year)" x:Name="BtnMergeSort" Click="BtnMergeSort_Click" Background="#8e44ad" Margin="0,0,8,0"/>
-                <Button Content="Show All" x:Name="BtnShowAll" Click="BtnShowAll_Click" Background="#555577"/>
-                <Button Content="Export JSON" x:Name="BtnExport" Click="BtnExport_Click" Background="#17a2b8" Margin="16,0,8,0"/>
-                <Button Content="Import JSON" x:Name="BtnImport" Click="BtnImport_Click" Background="#17a2b8"/>
-            </WrapPanel>
-        </Border>
-        <DataGrid Grid.Row="3" x:Name="MovieDataGrid"
-                  AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
-                  GridLinesVisibility="Horizontal" Background="#1e1e2e"
-                  RowBackground="#2a2a3e" AlternatingRowBackground="#252538"
-                  Foreground="White" BorderBrush="#6c63ff" BorderThickness="1"
-                  HorizontalGridLinesBrush="#33334a" ColumnHeaderHeight="36"
-                  RowHeight="34" Margin="0,0,0,12"
-                  SelectionChanged="MovieDataGrid_SelectionChanged">
-            <DataGrid.ColumnHeaderStyle>
-                <Style TargetType="DataGridColumnHeader">
-                    <Setter Property="Background" Value="#6c63ff"/>
-                    <Setter Property="Foreground" Value="White"/>
-                    <Setter Property="FontWeight" Value="SemiBold"/>
-                    <Setter Property="Padding" Value="10,0"/>
-                </Style>
-            </DataGrid.ColumnHeaderStyle>
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Movie ID" Binding="{Binding MovieID}" Width="90"/>
-                <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*"/>
-                <DataGridTextColumn Header="Director" Binding="{Binding Director}" Width="160"/>
-                <DataGridTextColumn Header="Genre" Binding="{Binding Genre}" Width="100"/>
-                <DataGridTextColumn Header="Year" Binding="{Binding ReleaseYear}" Width="60"/>
-                <DataGridTextColumn Header="Status" Binding="{Binding AvailabilityStatus}" Width="90"/>
-            </DataGrid.Columns>
-        </DataGrid>
-        <Border Grid.Row="4" Background="#2a2a3e" CornerRadius="8" Padding="16,12" Margin="0,0,0,12">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" Margin="0,0,16,0">
-                    <TextBlock Text="Borrow Movie" Foreground="#6c63ff" FontWeight="Bold" Margin="0,0,0,8"/>
-                    <Label Content="Selected Movie ID"/>
-                    <TextBox x:Name="TxtBorrowID" Tag="Select a row or type ID"/>
-                    <Label Content="Your Name" Margin="0,6,0,0"/>
-                    <TextBox x:Name="TxtBorrowerName" Tag="e.g. Alice"/>
-                    <Button Content="Borrow" x:Name="BtnBorrow" Click="BtnBorrow_Click" Margin="0,8,0,0" Background="#28a745"/>
-                </StackPanel>
-                <StackPanel Grid.Column="1" Margin="0,0,16,0">
-                    <TextBlock Text="Return Movie" Foreground="#6c63ff" FontWeight="Bold" Margin="0,0,0,8"/>
-                    <Label Content="Movie ID to Return"/>
-                    <TextBox x:Name="TxtReturnID" Tag="Select a row or type ID"/>
-                    <Button Content="Return" x:Name="BtnReturn" Click="BtnReturn_Click" Margin="0,34,0,0" Background="#dc3545"/>
-                </StackPanel>
-                <StackPanel Grid.Column="2">
-                    <TextBlock Text="Waiting List" Foreground="#6c63ff" FontWeight="Bold" Margin="0,0,0,8"/>
-                    <Label Content="Movie ID"/>
-                    <TextBox x:Name="TxtQueueID" Tag="Enter movie ID"/>
-                    <Button Content="Check Queue" x:Name="BtnCheckQueue" Click="BtnCheckQueue_Click" Margin="0,8,0,0" Background="#555577"/>
-                    <TextBlock x:Name="TxtQueueResult" Foreground="#aaaacc" FontSize="12" Margin="0,6,0,0" TextWrapping="Wrap"/>
-                </StackPanel>
-            </Grid>
-        </Border>
-        <Border Grid.Row="5" Background="#2a2a3e" CornerRadius="6" Padding="12,8">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock x:Name="TxtStatus" Grid.Column="0" Foreground="#aaaacc" FontSize="12" Text="Ready. Add a movie to get started."/>
-                <TextBlock x:Name="TxtMovieCount" Grid.Column="1" Foreground="#6c63ff" FontSize="12" FontWeight="Bold" Text="Movies: 0"/>
-            </Grid>
-        </Border>
+        Title="Movie Management Library System" Height="450" Width="800">
+    <Grid>
+        <!-- Title -->
+        <Label Content="Movie Management Library System" HorizontalAlignment="Left" Height="27" Margin="24,0,0,0" VerticalAlignment="Top" Width="354" FontFamily="Arial Black" FontSize="14"/>
+
+        <!-- Section headings -->
+        <Label Content="Add New Movie"  HorizontalAlignment="Left" Height="26" Margin="10,27,0,0"  VerticalAlignment="Top" Width="101" FontFamily="Arial Black" FontSize="10"/>
+        <Label Content="Borrow Movie"   HorizontalAlignment="Left" Height="26" Margin="10,277,0,0" VerticalAlignment="Top" Width="101" FontFamily="Arial Black" FontSize="10"/>
+        <Label Content="Waiting List"   HorizontalAlignment="Left" Height="26" Margin="572,277,0,0" VerticalAlignment="Top" Width="101" FontFamily="Arial Black" FontSize="10"/>
+        <Label Content="Return Movie"   HorizontalAlignment="Left" Height="26" Margin="277,276,0,0" VerticalAlignment="Top" Width="101" FontFamily="Arial Black" FontSize="10"/>
+
+        <!-- Add Movie field labels -->
+        <Label Content="Movie ID"  HorizontalAlignment="Left" Margin="12,53,0,0"  VerticalAlignment="Top" Height="24" Width="50"  FontFamily="Arial Narrow" FontSize="10"/>
+        <Label Content="Title"     HorizontalAlignment="Left" Margin="155,53,0,0" VerticalAlignment="Top" Height="24" Width="46"  FontFamily="Arial Narrow" FontSize="10"/>
+        <Label Content="Director"  HorizontalAlignment="Left" Margin="328,51,0,0" VerticalAlignment="Top" Height="24" Width="46"  FontFamily="Arial Narrow" FontSize="10"/>
+        <Label Content="Genre"     HorizontalAlignment="Left" Margin="499,49,0,0" VerticalAlignment="Top" Height="24" Width="46"  FontFamily="Arial Narrow" FontSize="10"/>
+        <Label Content="Year"      HorizontalAlignment="Left" Margin="600,49,0,0" VerticalAlignment="Top" Height="24" Width="46"  FontFamily="Arial Narrow" FontSize="10"/>
+
+        <!-- Add Movie input boxes -->
+        <TextBox x:Name="TxtMovieID"   HorizontalAlignment="Left" Margin="12,82,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="101" FontSize="10"/>
+        <TextBox x:Name="TxtTitle"     HorizontalAlignment="Left" Margin="156,82,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="101" FontSize="10"/>
+        <TextBox x:Name="TxtDirector"  HorizontalAlignment="Left" Margin="320,82,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="101" FontSize="10"/>
+        <TextBox x:Name="TxtGenre"     HorizontalAlignment="Left" Margin="472,82,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="100" FontSize="10"/>
+        <TextBox x:Name="TxtYear"      HorizontalAlignment="Left" Margin="609,82,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="101" FontSize="10"/>
+
+        <!-- Add Movie button -->
+        <Button Content="Add Movie" HorizontalAlignment="Left" Margin="720,82,0,0" VerticalAlignment="Top" Width="70" FontSize="10" Click="BtnAddMovie_Click"/>
+
+        <!-- Search boxes -->
+        <TextBox x:Name="TxtSearchTitle" HorizontalAlignment="Left" Margin="12,144,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="80" FontSize="10"/>
+        <TextBox x:Name="TxtSearchID"    HorizontalAlignment="Left" Margin="201,146,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="80" FontSize="10"/>
+
+        <!-- Search + Sort + Utility buttons -->
+        <Button Content="Linear Search"    HorizontalAlignment="Left" Margin="107,144,0,0" VerticalAlignment="Top" Width="71"  FontSize="10" Click="BtnLinearSearch_Click"/>
+        <Button Content="Binary Search"    HorizontalAlignment="Left" Margin="302,146,0,0" VerticalAlignment="Top" Width="76"  FontSize="10" Click="BtnBinarySearch_Click"/>
+        <Button Content="Bubble Sort(Title)" HorizontalAlignment="Left" Margin="409,145,0,0" VerticalAlignment="Top" Width="99"  FontSize="10" Click="BtnBubbleSort_Click"/>
+        <Button Content="Merge Sort(Year)"   HorizontalAlignment="Left" Margin="534,145,0,0" VerticalAlignment="Top" Width="100" FontSize="10" Click="BtnMergeSort_Click"/>
+        <Button Content="Show All"           HorizontalAlignment="Left" Margin="650,145,0,0" VerticalAlignment="Top" Width="49"  FontSize="10" Click="BtnShowAll_Click"/>
+        <Button Content="Export JSON"        HorizontalAlignment="Left" Margin="720,145,0,0" VerticalAlignment="Top" Width="70"  FontSize="10" Click="BtnExport_Click"/>
+        <Button Content="Import JSON"        HorizontalAlignment="Left" Margin="12,164,0,0"  VerticalAlignment="Top" Width="69"  FontSize="10" Click="BtnImport_Click"/>
+
+        <!-- Movie list -->
+        <ListBox x:Name="MovieListBox" SelectionChanged="MovieListBox_SelectionChanged" Margin="12,186,10,163" FontSize="10" FontFamily="Arial Narrow">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="ID: {0} | {1} | {2} | {3} | {4} | {5}">
+                                <Binding Path="MovieID"/>
+                                <Binding Path="Title"/>
+                                <Binding Path="Director"/>
+                                <Binding Path="Genre"/>
+                                <Binding Path="ReleaseYear"/>
+                                <Binding Path="AvailabilityStatus"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Borrow / Return / Queue labels -->
+        <Label Content="Selected Movie ID"  HorizontalAlignment="Left" Margin="22,303,0,0"  VerticalAlignment="Top" Height="24" Width="89" FontFamily="Arial Narrow" FontSize="10"/>
+        <Label Content="Movie ID to Return" HorizontalAlignment="Left" Margin="277,302,0,0" VerticalAlignment="Top" Height="24" Width="89" FontFamily="Arial Narrow" FontSize="10"/>
+        <Label Content="Movie ID"           HorizontalAlignment="Left" Margin="584,303,0,0" VerticalAlignment="Top" Height="24" Width="50" FontFamily="Arial Narrow" FontSize="10"/>
+        <Label Content="Your Name"          HorizontalAlignment="Left" Margin="22,353,0,0"  VerticalAlignment="Top" Height="24" Width="89" FontFamily="Arial Narrow" FontSize="10"/>
+
+        <!-- Borrow / Return / Queue input boxes -->
+        <TextBox x:Name="TxtBorrowID"      HorizontalAlignment="Left" Margin="12,327,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="80" FontSize="10"/>
+        <TextBox x:Name="TxtBorrowerName"  HorizontalAlignment="Left" Margin="12,377,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="80" FontSize="10"/>
+        <TextBox x:Name="TxtReturnID"      HorizontalAlignment="Left" Margin="282,330,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="80" FontSize="10"/>
+        <TextBox x:Name="TxtQueueID"       HorizontalAlignment="Left" Margin="573,330,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="80" FontSize="10"/>
+
+        <!-- Borrow / Return / Queue buttons -->
+        <Button Content="Borrow"      HorizontalAlignment="Left" Margin="20,404,0,0"  VerticalAlignment="Top" Width="64" Click="BtnBorrow_Click"      FontSize="10" FontFamily="Arial Narrow"/>
+        <Button Content="Return"      HorizontalAlignment="Left" Margin="289,365,0,0" VerticalAlignment="Top" Width="65" Click="BtnReturn_Click"      FontSize="10" FontFamily="Arial Narrow"/>
+        <Button Content="Check Queue" HorizontalAlignment="Left" Margin="580,365,0,0" VerticalAlignment="Top" Width="66" Click="BtnCheckQueue_Click"  FontSize="10" FontFamily="Arial Narrow"/>
+
+        <!-- Status label at bottom -->
+        <Label x:Name="LblStatus" HorizontalAlignment="Left" Margin="12,425,0,0" VerticalAlignment="Top" Width="770" FontSize="9" FontFamily="Arial Narrow" Foreground="DarkBlue" Content="Ready."/>
     </Grid>
 </Window>
+

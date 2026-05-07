@@ -4,3 +4,5 @@ obj/
 *.user
 *.suo
 .DS_Store
+MovieLibrary.Tests/bin/
+MovieLibrary.Tests/obj/
